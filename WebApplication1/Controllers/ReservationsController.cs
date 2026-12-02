@@ -3,7 +3,7 @@ using DataAccess.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using WebApplication1.Factory;
+using WebApplication1.FactoryDesignPattern;
 
 namespace WebApplication1.Controllers
 {

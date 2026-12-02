@@ -2,7 +2,7 @@
 using Common.Interfaces;
 using DataAccess.Repositories;
 
-namespace WebApplication1.Factory
+namespace WebApplication1.FactoryDesignPattern
 {
     public class NotificationFactory
     {

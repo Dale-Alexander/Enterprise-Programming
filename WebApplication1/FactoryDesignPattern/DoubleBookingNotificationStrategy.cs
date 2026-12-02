@@ -1,7 +1,7 @@
 ﻿using Common.Interfaces;
 using System.Net;
 
-namespace WebApplication1.Factory
+namespace WebApplication1.FactoryDesignPattern
 {
     public class DoubleBookingNotificationStrategy : INotificationStrategy
     {
