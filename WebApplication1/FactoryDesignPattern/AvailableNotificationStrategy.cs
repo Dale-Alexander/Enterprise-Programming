@@ -9,7 +9,7 @@ namespace WebApplication1.FactoryDesignPattern
         {
             System.IO.File.AppendAllLines("successbookings.log", new List<string>() { message });
 
-            System.Net.Mail.MailMessage mm = new System.Net.Mail.MailMessage("noreply@ourlibrary.com", applicantEmail);
+            /*System.Net.Mail.MailMessage mm = new System.Net.Mail.MailMessage("noreply@ourlibrary.com", applicantEmail);
             mm.Subject = "Failed Booking";
             mm.Body = "Dear member, Your reservation was successfully saved. Please respect the return date. <br/>"
                        + message;
@@ -17,7 +17,7 @@ namespace WebApplication1.FactoryDesignPattern
 
             System.Net.Mail.SmtpClient client = new System.Net.Mail.SmtpClient("smtp.gmail.com", 586);
             client.Credentials = new NetworkCredential("username", "password");
-            client.Send(mm);
+            client.Send(mm);*/
         }
     }
 }

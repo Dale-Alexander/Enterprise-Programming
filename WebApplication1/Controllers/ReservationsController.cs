@@ -38,8 +38,8 @@ namespace WebApplication1.Controllers
 
         public IActionResult SelfBorrow(Reservation r, [FromServices] NotificationFactory nf)
         {
-
-            if(_booksRepository.GetBook(r.BookFK) == null)
+            var book = _booksRepository.GetBook(r.BookFK);
+            if(book == null)
             {
                 TempData["error"] = "Book doesn't exist";
                 return RedirectToAction("Index");
@@ -60,7 +60,7 @@ namespace WebApplication1.Controllers
 
             var notificationStrategy = nf.Create(_reservationsRepository, r);
             notificationStrategy.Notify(User.Identity.Name, "adminEmail@ourlibrary.com",
-                $"Name of Book {r.Book.Title}, Date attempted: {r.DateTaken.ToShortDateString()}");
+                $"Name of Book {book.Title}, Date attempted: {r.DateTaken.ToShortDateString()}");
 
             if (_reservationsRepository.GetReservations().Where(x => x.DateReturned == null && x.BookFK == r.BookFK).Count() == 1)
             {
